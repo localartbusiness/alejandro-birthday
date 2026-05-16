@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Alejandro! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Raleway:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal-deep:#061F1C;
+  --teal-dark:#0A3530;
+  --teal-mid:#0E5C52;
+  --teal-bright:#17A18F;
+  --coral:#C4522A;
+  --coral-light:#E06842;
+  --gold:#F5C842;
+  --gold-dark:#D4A324;
+  --azul:#2B6CB0;
+  --azul-light:#4A8DBD;
+  --cobble:#C4B5A8;
+  --warm-white:#F5F0E8;
+  --white:#FFFFFF;
+  --text-muted:rgba(255,255,255,0.55);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--teal-deep);
+  font-family:'Raleway',sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── CONFETTI — Colonial / City Life ── */
+.confetti-wrap{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+.confetti-tile{position:absolute;top:-24px;opacity:0;animation:fallTile linear infinite;}
+.confetti-dot{position:absolute;top:-16px;border-radius:50%;opacity:0;animation:fallDot linear infinite;}
+.confetti-strip{position:absolute;top:-20px;border-radius:1px;opacity:0;animation:fallStrip linear infinite;}
+@keyframes fallTile{
+  0%{top:-30px;opacity:0;transform:rotate(0deg) translateX(0)}
+  10%{opacity:.9}80%{opacity:.7}
+  100%{top:110vh;opacity:0;transform:rotate(360deg) translateX(40px)}
+}
+@keyframes fallDot{
+  0%{top:-20px;opacity:0;transform:translateX(0) scale(1)}
+  10%{opacity:.85}80%{opacity:.6}
+  100%{top:110vh;opacity:0;transform:translateX(-30px) scale(0.8)}
+}
+@keyframes fallStrip{
+  0%{top:-20px;opacity:0;transform:rotate(-15deg)}
+  10%{opacity:.8}80%{opacity:.55}
+  100%{top:110vh;opacity:0;transform:rotate(200deg) translateX(50px)}
+}
+
+/* ── TOP STRIPE ── */
+.stripe{
+  width:100%;height:5px;
+  background:linear-gradient(90deg,var(--teal-deep),var(--azul),var(--gold),var(--coral),var(--gold),var(--azul),var(--teal-deep));
+  position:relative;z-index:10;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  background:linear-gradient(175deg,var(--teal-deep) 0%,var(--teal-dark) 40%,var(--teal-mid) 80%);
+  padding:60px 20px 0;
+  overflow:hidden;min-height:85vh;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
+  background:linear-gradient(to top,var(--teal-dark),transparent);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:7px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;
+}
+.big-title{
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(72px,16vw,160px);line-height:0.85;text-align:center;
+  background:linear-gradient(170deg,var(--white) 0%,rgba(255,255,255,0.85) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-2px;opacity:0;animation:fadeUp 0.9s ease 0.4s forwards;margin-bottom:4px;
+}
+.big-title-gold{
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(60px,13vw,130px);line-height:0.9;text-align:center;
+  background:linear-gradient(170deg,var(--gold) 0%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-1px;opacity:0;animation:fadeUp 0.9s ease 0.55s forwards;margin-bottom:24px;
+}
+.birthday-line{
+  font-size:12px;font-weight:300;letter-spacing:10px;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:36px;
+  opacity:0;animation:fadeUp 0.8s ease 0.7s forwards;
+}
+.destination-badge{
+  display:inline-flex;align-items:center;gap:12px;
+  background:rgba(245,200,66,0.12);border:1.5px solid rgba(245,200,66,0.35);
+  padding:12px 28px;border-radius:100px;font-size:12px;font-weight:600;
+  letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:44px;
+  opacity:0;animation:fadeUp 0.8s ease 0.85s forwards;
+}
+.landscape-wrap{
+  width:100%;max-width:960px;position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s ease 1s forwards;
+}
+
+/* ── ORNAMENT ── */
+.ornament{display:flex;align-items:center;justify-content:center;gap:16px;margin:48px auto 0;}
+.ornament-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--azul-light))}
+.ornament-line.right{background:linear-gradient(90deg,var(--azul-light),transparent)}
+.ornament-diamond{width:8px;height:8px;background:var(--azul-light);transform:rotate(45deg)}
+
+/* ── MESSAGE ── */
+.message-section{
+  background:linear-gradient(180deg,var(--teal-dark) 0%,var(--teal-mid) 100%);
+  padding:72px 24px;text-align:center;position:relative;
+}
+.message-section::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:200px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--azul-light),transparent);
+}
+.msg-inner{max-width:680px;margin:0 auto;}
+.msg-eyebrow{
+  font-size:10px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--azul-light);font-weight:600;margin-bottom:28px;
+}
+.msg-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,2.8vw,26px);font-style:italic;line-height:1.75;
+  color:rgba(255,255,255,0.88);
+}
+.msg-text em{color:var(--gold);font-style:normal;font-weight:700;}
+
+/* ── CONTRIBUTION ── */
+.contrib-section{
+  background:linear-gradient(135deg,var(--coral) 0%,#9C3518 100%);
+  padding:72px 24px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.contrib-section::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05);
+}
+.contrib-section::after{
+  content:'';position:absolute;bottom:-100px;left:-60px;
+  width:260px;height:260px;border-radius:50%;background:rgba(0,0,0,0.1);
+}
+.contrib-title{
+  font-family:'Abril Fatface',serif;font-size:clamp(30px,6vw,56px);
+  color:var(--white);line-height:1.1;position:relative;z-index:1;
+}
+.contrib-sub{
+  font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;
+  color:rgba(255,255,255,0.65);margin:16px 0 48px;position:relative;z-index:1;
+}
+.options-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:18px;
+  max-width:760px;margin:0 auto;position:relative;z-index:1;
+}
+.option-btn{
+  background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.22);
+  border-radius:18px;padding:24px 20px 20px;text-align:center;cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  text-decoration:none;color:var(--white);min-width:130px;backdrop-filter:blur(4px);
+}
+.option-btn:hover{
+  background:rgba(255,255,255,0.22);
+  transform:translateY(-6px) scale(1.03);
+  border-color:rgba(255,255,255,0.5);
+}
+.opt-emoji{font-size:32px;margin-bottom:10px;display:block;}
+.opt-label{
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(255,255,255,0.65);margin-bottom:6px;font-weight:600;
+}
+.opt-amount{font-family:'Abril Fatface',serif;font-size:28px;color:var(--white);line-height:1;}
+
+/* ── PAYMENT ── */
+.payment-section{background:var(--teal-deep);padding:72px 24px 80px;text-align:center;}
+.pay-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:7px;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:52px;
+}
+
+/* Venmo block — centered, larger */
+.venmo-block{
+  display:inline-flex;flex-direction:column;align-items:center;
+}
+.qr-wrap{
+  width:200px;height:200px;background:var(--white);
+  border-radius:20px;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;padding:12px;cursor:pointer;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+  border:3px solid transparent;
+  box-shadow:0 0 0 0 rgba(23,161,143,0);
+}
+.qr-wrap:hover{
+  transform:scale(1.04);
+  border-color:var(--teal-bright);
+  box-shadow:0 0 32px rgba(23,161,143,0.25);
+}
+.pay-name{
+  font-family:'Abril Fatface',serif;font-size:26px;
+  color:var(--white);margin-bottom:6px;
+}
+.pay-handle{
+  font-size:14px;font-weight:400;letter-spacing:1px;
+  color:var(--text-muted);margin-bottom:16px;
+}
+.pay-cta{
+  display:inline-block;
+  background:var(--teal-bright);
+  color:var(--teal-deep);
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  padding:10px 28px;border-radius:100px;
+  text-decoration:none;
+  transition:background 0.2s ease,transform 0.2s ease;
+}
+.pay-cta:hover{background:var(--gold);transform:translateY(-2px);}
+
+/* Zelle passive note */
+.zelle-note{
+  margin-top:40px;
+  padding-top:36px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  max-width:400px;
+  margin-left:auto;margin-right:auto;
+}
+.zelle-note-label{
+  font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:10px;
+}
+.zelle-note-text{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-style:italic;
+  color:rgba(255,255,255,0.45);
+  line-height:1.6;
+}
+.zelle-note-text strong{
+  font-style:normal;font-weight:700;color:rgba(255,255,255,0.6);
+}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--teal-deep);border-top:1px solid rgba(43,108,176,0.2);
+  padding:28px 24px;text-align:center;
+}
+.footer-text{
+  font-size:11px;font-weight:400;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,0.2);
+}
+.footer-heart{color:var(--coral-light);}
+
+@media(max-width:600px){
+  .options-grid{gap:12px;}
+  .option-btn{min-width:110px;padding:20px 14px 16px;}
+  .qr-wrap{width:180px;height:180px;}
+}
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+<div class="stripe"></div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="eyebrow">✦ A Birthday Adventure ✦</div>
+  <div class="big-title">¡Feliz</div>
+  <div class="big-title">Cumpleaños!</div>
+  <div class="big-title-gold">Alejandro</div>
+  <div class="birthday-line">Happy Birthday</div>
+  <div class="destination-badge">✈&nbsp;&nbsp;Somewhere in South America&nbsp;&nbsp;✈</div>
+
+  <!-- WATERCOLOR LANDSCAPE -->
+  <div class="landscape-wrap">
+    <svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#0A2E28"/>
+          <stop offset="45%"  stop-color="#0D6157"/>
+          <stop offset="72%"  stop-color="#1A8A78"/>
+          <stop offset="100%" stop-color="#E07A40" stop-opacity="0.3"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="55%" cy="68%" r="35%">
+          <stop offset="0%"   stop-color="#F5C842" stop-opacity="0.32"/>
+          <stop offset="50%"  stop-color="#E07A40" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#0D6157" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#17A18F" stop-opacity="0.95"/>
+          <stop offset="40%"  stop-color="#0D6157"/>
+          <stop offset="100%" stop-color="#061F1C"/>
+        </linearGradient>
+        <linearGradient id="slG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"   stop-color="#2AA193"/>
+          <stop offset="50%"  stop-color="#0E5045"/>
+          <stop offset="100%" stop-color="#083028"/>
+        </linearGradient>
+        <linearGradient id="slWarm" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#C4522A" stop-opacity="0.55"/>
+          <stop offset="60%"  stop-color="#E07A40" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#C4522A" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="mtLG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"   stop-color="#1B6B5E"/>
+          <stop offset="60%"  stop-color="#0A3530"/>
+          <stop offset="100%" stop-color="#083028"/>
+        </linearGradient>
+        <filter id="wc1"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="wc2"><feGaussianBlur stdDeviation="12"/></filter>
+        <filter id="wc3"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect x="0" y="0" width="960" height="300" fill="url(#skyG)"/>
+      <rect x="0" y="0" width="960" height="300" fill="url(#sunGlow)"/>
+      <ellipse cx="480" cy="180" rx="520" ry="100" fill="#1A2F6B" opacity="0.18" filter="url(#wc2)"/>
+      <path d="M0 230 L110 138 L200 178 L295 118 L390 160 L480 102 L570 148 L665 122 L760 162 L860 128 L960 175 L960 295 L0 295Z" fill="#13554C" opacity="0.5"/>
+      <path d="M0 230 L110 138 L200 178 L295 118 L390 160 L480 102 L570 148 L665 122 L760 162 L860 128 L960 175 L960 230 L0 230Z" fill="#4A8DBD" opacity="0.14" filter="url(#wc2)"/>
+      <path d="M200 178 L295 118 L390 160 L480 102 L570 148 L665 122 L760 162 L860 128" fill="none" stroke="#7B5EA7" stroke-width="30" opacity="0.15" filter="url(#wc1)" stroke-linecap="round"/>
+      <!-- Sugar Loaf -->
+      <path d="M405 295 L515 65 L625 295Z" fill="url(#slG)"/>
+      <path d="M515 65 L625 295 L560 295Z" fill="url(#slWarm)"/>
+      <ellipse cx="515" cy="82" rx="55" ry="32" fill="#F5C842" opacity="0.16" filter="url(#wc2)"/>
+      <path d="M405 295 L515 65 L470 295Z" fill="#17A18F" opacity="0.18"/>
+      <line x1="515" y1="65" x2="625" y2="295" stroke="#E07A40" stroke-width="1.5" opacity="0.3"/>
+      <path d="M405 295 L515 65 L450 295Z" fill="#4A8DBD" opacity="0.12" filter="url(#wc1)"/>
+      <!-- Left mountains -->
+      <path d="M0 295 L80 160 L160 205 L250 140 L340 188 L390 295Z" fill="url(#mtLG)" opacity="0.92"/>
+      <path d="M80 160 L160 205 L250 140 L340 188" fill="none" stroke="#C4522A" stroke-width="32" opacity="0.2" filter="url(#wc1)" stroke-linecap="round"/>
+      <path d="M0 295 L80 160 L160 205 L250 140 L340 188 L390 295Z" fill="#2AA193" opacity="0.1" filter="url(#wc1)"/>
+      <ellipse cx="165" cy="200" rx="60" ry="22" fill="#F5C842" opacity="0.1" filter="url(#wc2)"/>
+      <!-- Right mountains -->
+      <path d="M625 295 L680 168 L755 208 L830 155 L910 198 L960 175 L960 295Z" fill="#0A3530" opacity="0.92"/>
+      <path d="M680 168 L755 208 L830 155 L910 198" fill="none" stroke="#E07A40" stroke-width="28" opacity="0.22" filter="url(#wc1)" stroke-linecap="round"/>
+      <path d="M625 295 L680 168 L755 208 L830 155 L910 198 L960 175 L960 295Z" fill="#4A8DBD" opacity="0.1" filter="url(#wc1)"/>
+      <!-- Watercolor blooms -->
+      <ellipse cx="200" cy="272" rx="120" ry="28" fill="#C4522A" opacity="0.1"  filter="url(#wc2)"/>
+      <ellipse cx="750" cy="270" rx="100" ry="24" fill="#F5C842" opacity="0.09" filter="url(#wc2)"/>
+      <ellipse cx="480" cy="276" rx="80"  ry="20" fill="#2AA193" opacity="0.12" filter="url(#wc2)"/>
+      <!-- City -->
+      <g fill="#0E5045" opacity="0.75">
+        <rect x="215" y="256" width="8" height="18"/><rect x="228" y="250" width="10" height="24"/>
+        <rect x="243" y="254" width="8" height="20"/><rect x="256" y="259" width="7" height="15"/>
+        <rect x="267" y="252" width="9" height="22"/>
+        <rect x="630" y="260" width="9" height="16"/><rect x="644" y="254" width="8" height="22"/>
+        <rect x="657" y="257" width="10" height="18"/><rect x="671" y="261" width="7" height="14"/>
+      </g>
+      <g fill="#F5C842" opacity="0.45">
+        <rect x="231" y="253" width="3" height="3"/><rect x="245" y="257" width="3" height="3"/>
+        <rect x="259" y="262" width="2" height="2"/><rect x="646" y="257" width="3" height="3"/>
+        <rect x="659" y="260" width="2" height="2"/>
+      </g>
+      <!-- Water -->
+      <path d="M0 265 Q240 250 480 262 Q720 274 960 255 L960 380 L0 380Z" fill="url(#waterG)"/>
+      <path d="M300 265 Q480 258 660 265 L660 302 Q480 295 300 302Z" fill="#F5C842" opacity="0.09" filter="url(#wc2)"/>
+      <ellipse cx="480" cy="322" rx="400" ry="38" fill="#2B6CB0" opacity="0.13" filter="url(#wc2)"/>
+      <path d="M30 278 Q90 273 150 278"   stroke="#4AD8C4" stroke-width="1.5" fill="none" opacity="0.35"/>
+      <path d="M190 283 Q265 276 340 283" stroke="#4AD8C4" stroke-width="1"   fill="none" opacity="0.28"/>
+      <path d="M600 281 Q680 274 760 281" stroke="#4AD8C4" stroke-width="1.5" fill="none" opacity="0.32"/>
+      <path d="M800 286 Q860 279 920 286" stroke="#4AD8C4" stroke-width="1"   fill="none" opacity="0.25"/>
+      <!-- Boats -->
+      <rect x="108" y="268" width="64" height="11" rx="5" fill="#041C1A" opacity="0.85"/>
+      <line x1="140" y1="268" x2="140" y2="242" stroke="#041C1A" stroke-width="2.5" opacity="0.8"/>
+      <path d="M140 244 L118 267 L140 267Z" fill="#2AA193" opacity="0.45"/>
+      <path d="M140 244 L162 267 L140 267Z" fill="#F5C842"  opacity="0.3"/>
+      <rect x="758" y="271" width="52" height="10" rx="4" fill="#041C1A" opacity="0.7"/>
+      <line x1="784" y1="271" x2="784" y2="248" stroke="#041C1A" stroke-width="2" opacity="0.7"/>
+      <path d="M784 250 L765 270 L784 270Z" fill="#C4522A" opacity="0.35"/>
+      <!-- Trees -->
+      <line x1="52" y1="380" x2="52" y2="188" stroke="#031714" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="52" cy="167" rx="42" ry="37" fill="#031714"/>
+      <ellipse cx="28" cy="191" rx="29" ry="24" fill="#031714"/>
+      <ellipse cx="78" cy="195" rx="25" ry="21" fill="#031714"/>
+      <ellipse cx="52" cy="162" rx="22" ry="14" fill="#2AA193" opacity="0.16" filter="url(#wc3)"/>
+      <line x1="918" y1="380" x2="918" y2="202" stroke="#031714" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="918" cy="181" rx="37" ry="33" fill="#031714"/>
+      <ellipse cx="895" cy="204" rx="25" ry="21" fill="#031714"/>
+      <ellipse cx="942" cy="208" rx="22" ry="18" fill="#031714"/>
+      <ellipse cx="924" cy="177" rx="18" ry="12" fill="#F5C842" opacity="0.13" filter="url(#wc3)"/>
+      <!-- Stars -->
+      <circle cx="130" cy="42" r="1.8" fill="#F5C842" opacity="0.7"/>
+      <circle cx="220" cy="26" r="1.2" fill="#fff"    opacity="0.5"/>
+      <circle cx="316" cy="36" r="1.5" fill="#F5C842" opacity="0.5"/>
+      <circle cx="680" cy="30" r="1.8" fill="#fff"    opacity="0.55"/>
+      <circle cx="745" cy="50" r="1.2" fill="#F5C842" opacity="0.65"/>
+      <circle cx="614" cy="20" r="1.5" fill="#fff"    opacity="0.4"/>
+      <circle cx="826" cy="38" r="1"   fill="#F5C842" opacity="0.6"/>
+      <circle cx="70"  cy="62" r="1"   fill="#fff"    opacity="0.4"/>
+      <!-- Moon -->
+      <circle cx="838" cy="52" r="20" fill="#1A8A78" opacity="0.22"/>
+      <circle cx="848" cy="46" r="17" fill="#0A3530"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ORNAMENT -->
+<div style="background:linear-gradient(180deg,var(--teal-mid),var(--teal-dark));padding:32px 0 0">
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line right"></div>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<div class="message-section">
+  <div class="msg-inner">
+    <div class="msg-eyebrow">A Note From Alejandro</div>
+    <p class="msg-text">
+      I'm celebrating my birthday <em>in South America</em> —
+      and the details are still unfolding. That's exactly how I like it.
+      <br><br>
+      Can't make it south? Send your love anyway —
+      a coffee, a drink, or lunch on you.
+      Your good vibes travel with me. 🌎
+    </p>
+  </div>
+</div>
+
+<!-- CONTRIBUTION -->
+<div class="contrib-section">
+  <div class="contrib-title">Can't Be Here?</div>
+  <div class="contrib-title" style="font-style:italic;color:var(--gold)">Be Here Anyway.</div>
+  <div class="contrib-sub">Pick what you'd like to send Alejandro's way</div>
+  <div class="options-grid">
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="option-btn">
+      <span class="opt-emoji">☕</span>
+      <div class="opt-label">Coffee</div>
+      <div class="opt-amount">$5</div>
+    </a>
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="option-btn">
+      <span class="opt-emoji">🥤</span>
+      <div class="opt-label">A Drink</div>
+      <div class="opt-amount">$10</div>
+    </a>
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="option-btn">
+      <span class="opt-emoji">🍽</span>
+      <div class="opt-label">Lunch on You</div>
+      <div class="opt-amount">$15</div>
+    </a>
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="option-btn">
+      <span class="opt-emoji">🎂</span>
+      <div class="opt-label">Birthday Gift</div>
+      <div class="opt-amount">$25</div>
+    </a>
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="option-btn">
+      <span class="opt-emoji">✨</span>
+      <div class="opt-label">Treat Himself</div>
+      <div class="opt-amount">You Pick!</div>
+    </a>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="payment-section">
+  <div class="pay-eyebrow">Scan or tap to send Alejandro a gift &nbsp;✦</div>
+
+  <!-- Venmo — centered, featured -->
+  <div class="venmo-block">
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" style="text-decoration:none">
+      <div class="qr-wrap" id="qr-venmo" title="Tap to open Venmo"></div>
+    </a>
+    <div class="pay-name">Venmo</div>
+    <div class="pay-handle">@Alejandro-Loera-3</div>
+    <a href="https://venmo.com/Alejandro-Loera-3" target="_blank" class="pay-cta">Tap to Open</a>
+  </div>
+
+  <!-- Zelle — passive text note only, no QR, no number -->
+  <div class="zelle-note">
+    <div class="zelle-note-label">Prefer Zelle?</div>
+    <p class="zelle-note-text">
+      Search <strong>Alejandro Loera</strong> in your bank's Zelle app
+      to send directly — no QR needed.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-text">
+    Made with <span class="footer-heart">♥</span> for Alejandro's Birthday Adventure in South America
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Venmo QR only
+new QRCode(document.getElementById("qr-venmo"),{
+  text:"https://venmo.com/Alejandro-Loera-3",
+  width:176,height:176,
+  colorDark:"#061F1C",colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+});
+
+// Colonial confetti: azulejo tiles + cobblestone pebbles + café stripe bars
+(function(){
+  var wrap=document.getElementById('confetti');
+  var tiles =['#2B6CB0','#4A8DBD','#1E5F8A','#2C7BBF'];
+  var dots  =['#C4B5A8','#B8A99A','#D4C8BE','#A89A8E'];
+  var strips=['#F5F0E8','#E8E0D5','#F5C842','#C4522A','#2B6CB0'];
+  for(var i=0;i<22;i++){
+    var p=document.createElement('div');
+    p.className='confetti-tile';
+    var sz=Math.random()*7+6;
+    p.style.cssText='width:'+sz+'px;height:'+sz+'px;background:'+tiles[~~(Math.random()*tiles.length)]+';border:1.5px solid rgba(255,255,255,0.3);border-radius:1px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*5+5)+'s;animation-delay:'+(Math.random()*8)+'s;';
+    wrap.appendChild(p);
+  }
+  for(var j=0;j<20;j++){
+    var d=document.createElement('div');
+    d.className='confetti-dot';
+    var dsz=Math.random()*6+5;
+    d.style.cssText='width:'+dsz+'px;height:'+dsz+'px;background:'+dots[~~(Math.random()*dots.length)]+';left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*5+4)+'s;animation-delay:'+(Math.random()*9)+'s;';
+    wrap.appendChild(d);
+  }
+  for(var k=0;k<16;k++){
+    var s=document.createElement('div');
+    s.className='confetti-strip';
+    s.style.cssText='width:'+(Math.random()*8+5)+'px;height:'+(Math.random()*3+2)+'px;background:'+strips[~~(Math.random()*strips.length)]+';left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*6+4)+'s;animation-delay:'+(Math.random()*10)+'s;';
+    wrap.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
